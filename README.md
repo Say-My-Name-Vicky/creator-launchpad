@@ -10,7 +10,7 @@
 - #️⃣ **Hashtag sets**: rotate one set per post
 - 📈 **90-day growth strategy**: tailored to your goal (followers, brand deals, selling or community), plus ways to earn as you grow
 
-👉 **Try it live:** https://YOUR-USERNAME.github.io/creator-launchpad/
+👉 **Try it live:** https://Say-My-Name-Vicky.github.io/creator-launchpad/
 
 ## Why it's different
 - 100% free, no sign-up, no ads
