@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creator Launchpad – Free Instagram Page Starter Kit</title>
+<meta name="description" content="Free tool for new Instagram creators: enter your niche and get username ideas, bios, content pillars, a 30-day posting plan, captions, hashtags and a growth strategy.">
+<style>
+  :root{
+    --bg:#faf7fb; --card:#ffffff; --ink:#1d1a24; --muted:#6b6478; --line:#ece6f1;
+    --a1:#e1306c; --a2:#f77737; --a3:#833ab4; --ok:#1f9d55; --warn:#d97706;
+    --grad:linear-gradient(135deg,var(--a3),var(--a1) 55%,var(--a2));
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--grad);color:#fff;padding:36px 20px 70px;text-align:center}
+  header h1{margin:0 0 6px;font-size:clamp(26px,4vw,38px);letter-spacing:-.5px}
+  header p{margin:0 auto;max-width:640px;opacity:.95}
+  main{max-width:1000px;margin:-48px auto 40px;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 6px 24px rgba(60,20,90,.06);margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
+  label small{font-weight:400;color:var(--muted)}
+  input,select,textarea{width:100%;padding:10px 12px;border:1px solid #d9d0e3;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--a1);border-color:transparent}
+  .btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;background:var(--grad);color:#fff}
+  .btn.secondary{background:#fff;color:var(--a3);border:1.5px solid var(--a3)}
+  .btn.small{padding:6px 12px;font-size:13px;font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit;font-weight:600;color:var(--muted)}
+  .tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .panel{display:none}
+  .panel.active{display:block}
+  h2{margin:0 0 4px;font-size:21px}
+  h3{margin:22px 0 8px;font-size:17px}
+  .sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+  .list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+  .item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;background:#fff}
+  .item .txt{white-space:pre-wrap;word-break:break-word;flex:1}
+  .copy{flex:none;border:1px solid var(--line);background:#faf7fb;border-radius:8px;padding:4px 9px;cursor:pointer;font-size:12px;font-weight:600;color:var(--a3)}
+  .copy.done{color:var(--ok);border-color:var(--ok)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{background:#f4eefa;border-radius:999px;padding:4px 11px;font-size:13px;font-weight:600;color:var(--a3)}
+  .badge{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;margin-right:6px;color:#fff;vertical-align:1px}
+  .b-Reel{background:var(--a1)} .b-Carousel{background:var(--a3)} .b-Post{background:var(--a2)} .b-Story{background:#0ea5e9}
+  .count{font-size:12px;color:var(--muted)} .count.bad{color:#c0262d;font-weight:700}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+  details summary{cursor:pointer;color:var(--a3);font-weight:600;font-size:13px}
+  details pre{white-space:pre-wrap;font-family:inherit;background:#faf7fb;border-radius:8px;padding:10px;margin:6px 0 0}
+  .pillar{border-left:4px solid var(--a1);padding:8px 12px;background:#fff;border-radius:8px;border:1px solid var(--line);border-left-width:4px}
+  .pillar b{display:block}
+  .check li{margin-bottom:6px}
+  .swatches{display:flex;gap:8px}
+  .sw{width:56px;height:56px;border-radius:10px;display:flex;align-items:flex-end;justify-content:center;font-size:10px;color:#fff;padding-bottom:4px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+  .phase{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:#fff}
+  .phase h4{margin:0 0 6px}
+  .phase ul{margin:0;padding-left:20px}
+  .note{font-size:13px;color:var(--muted);background:#fffbea;border:1px solid #f5e6a8;border-radius:10px;padding:10px 12px;margin-top:12px}
+  .hidden{display:none}
+  .scroll{overflow-x:auto}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 40px}
+  footer a{color:var(--a3)}
+  @media print{
+    header,#formCard,.tabs,.copy,.actions,footer .noprint{display:none!important}
+    main{margin:0}
+    .panel{display:block!important;page-break-after:always}
+    .card{box-shadow:none;border:0}
+    details{display:block} details pre{display:block}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🚀 Creator Launchpad</h1>
+  <p>Starting an Instagram page from Day 1? Enter your niche and get a complete starter kit: page setup, content ideas, a 30-day posting plan, captions, hashtags and a growth strategy. 100% free, no sign-up.</p>
+</header>
+
+<main>
+  <!-- ============ INPUT FORM ============ -->
+  <section class="card" id="formCard">
+    <div class="grid">
+      <div>
+        <label for="preset">Pick your niche</label>
+        <select id="preset"></select>
+      </div>
+      <div id="customWrap" class="hidden">
+        <label for="customNiche">Your niche <small>(e.g. home gardening)</small></label>
+        <input id="customNiche" maxlength="40" placeholder="Type your niche">
+      </div>
+      <div>
+        <label for="subs">Subtopics <small>(optional, comma separated)</small></label>
+        <input id="subs" maxlength="200" placeholder="e.g. budget meals, quick recipes">
+      </div>
+      <div>
+        <label for="audience">Who is your audience?</label>
+        <input id="audience" maxlength="40" placeholder="e.g. college students">
+      </div>
+      <div>
+        <label for="name">Your name or brand <small>(optional)</small></label>
+        <input id="name" maxlength="20" placeholder="e.g. Priya">
+      </div>
+      <div>
+        <label for="tone">Tone of voice</label>
+        <select id="tone">
+          <option value="friendly">😊 Friendly</option>
+          <option value="professional">💼 Professional</option>
+          <option value="funny">😂 Funny</option>
+          <option value="inspiring">✨ Inspiring</option>
+        </select>
+      </div>
+      <div>
+        <label for="goal">Main goal</label>
+        <select id="goal">
+          <option value="followers">Grow followers</option>
+          <option value="brands">Get brand deals</option>
+          <option value="sell">Sell my product / service</option>
+          <option value="community">Build a community</option>
+        </select>
+      </div>
+      <div>
+        <label for="freq">Posts per week</label>
+        <select id="freq">
+          <option value="3">3 posts / week (easy start)</option>
+          <option value="4">4 posts / week</option>
+          <option value="5" selected>5 posts / week (recommended)</option>
+          <option value="7">7 posts / week (daily)</option>
+        </select>
+      </div>
+      <div>
+        <label for="start">Start date</label>
+        <input id="start" type="date">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="go">✨ Generate my starter kit</button>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section class="card hidden" id="results">
+    <div class="actions" style="margin-top:0;margin-bottom:14px">
+      <button class="btn small" id="again">🔄 Give me different ideas</button>
+      <button class="btn small secondary" id="csv">⬇️ Download 30-day plan (Excel / CSV)</button>
+      <button class="btn small secondary" id="print">🖨️ Save everything as PDF</button>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="setup">1. Page setup</button>
+      <button class="tab" data-tab="pillars">2. Content pillars &amp; ideas</button>
+      <button class="tab" data-tab="plan">3. 30-day plan</button>
+      <button class="tab" data-tab="captions">4. Captions &amp; hashtags</button>
+      <button class="tab" data-tab="strategy">5. Growth strategy</button>
+    </div>
+    <div class="panel active" id="p-setup"></div>
+    <div class="panel" id="p-pillars"></div>
+    <div class="panel" id="p-plan"></div>
+    <div class="panel" id="p-captions"></div>
+    <div class="panel" id="p-strategy"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Made with ❤️ for new creators · Free &amp; open source</p>
+  <!-- ✏️ Replace the links below with your own GitHub repo and support page -->
+  <p class="noprint">
+    <a href="https://github.com/YOUR-USERNAME/creator-launchpad" target="_blank" rel="noopener">⭐ Star on GitHub</a> ·
+    <a href="https://github.com/sponsors/YOUR-USERNAME" target="_blank" rel="noopener">☕ Support this tool</a>
+  </p>
+  <p>Not affiliated with Instagram or Meta. Suggestions are starting points; check your own Insights and adjust.</p>
+</footer>
+
+<script>
+/* =========================================================
+   Creator Launchpad – everything runs in your browser.
+   No data is sent anywhere.
+   ========================================================= */
+
+const PRESETS = {
+  fitness:{label:'💪 Fitness & workouts',niche:'fitness',short:'fit',emoji:'💪',subs:['home workouts','fat loss','muscle building','healthy eating','daily habits'],tags:['fitness','fitnessmotivation','homeworkout','fitindia','workout','healthylifestyle','fitnessjourney','weightlossjourney','gymlife','fitnesstips'],category:'Fitness Trainer or Health/Beauty',palette:['#111827','#22c55e','#f3f4f6']},
+  food:{label:'🍳 Food & recipes',niche:'cooking',short:'cooks',emoji:'🍳',subs:['quick recipes','budget meals','healthy snacks','street food','tiffin ideas'],tags:['foodie','indianfood','recipes','homecooking','foodblogger','easyrecipes','healthyfood','foodstagram','recipeoftheday','cookingathome'],category:'Food & Beverage or Chef',palette:['#7c2d12','#f59e0b','#fff7ed']},
+  travel:{label:'✈️ Travel',niche:'travel',short:'travels',emoji:'✈️',subs:['budget trips','hidden places','travel hacks','weekend getaways','solo travel'],tags:['travel','travelindia','incredibleindia','wanderlust','budgettravel','travelgram','solotravel','travelblogger','weekendgetaway','traveltips'],category:'Travel Company or Blogger',palette:['#0c4a6e','#38bdf8','#fef3c7']},
+  finance:{label:'💰 Personal finance',niche:'personal finance',short:'money',emoji:'💰',subs:['saving money','investing basics','budgeting','credit cards','side income'],tags:['personalfinance','moneytips','investing','financialfreedom','stockmarketindia','mutualfunds','savingmoney','budgeting','financetips','moneymanagement'],category:'Education or Financial Service',palette:['#064e3b','#10b981','#ecfdf5']},
+  fashion:{label:'👗 Fashion & style',niche:'fashion',short:'style',emoji:'👗',subs:['outfit ideas','budget fashion','styling tips','ethnic wear','wardrobe essentials'],tags:['fashion','ootd','styleinspo','fashionblogger','indianfashion','outfitideas','streetstyle','budgetfashion','styletips','fashionreels'],category:'Fashion Model or Blogger',palette:['#1f1f1f','#e11d48','#fdf2f8']},
+  beauty:{label:'✨ Beauty & skincare',niche:'skincare',short:'glow',emoji:'✨',subs:['skincare routines','makeup tips','product reviews','haircare','glowing skin'],tags:['skincare','skincareroutine','makeup','beautytips','glowingskin','skincaretips','makeuptutorial','haircare','beautyblogger','selfcare'],category:'Beauty, Cosmetic & Personal Care',palette:['#831843','#f9a8d4','#fff1f2']},
+  tech:{label:'📱 Tech & gadgets',niche:'tech',short:'tech',emoji:'📱',subs:['phone tips','useful apps','gadget reviews','AI tools','productivity hacks'],tags:['tech','techtips','gadgets','technology','aitools','smartphone','techreview','androidtips','productivity','techindia'],category:'Science, Technology & Engineering',palette:['#0f172a','#6366f1','#e0e7ff']},
+  motivation:{label:'🚀 Motivation & self-growth',niche:'self-improvement',short:'growth',emoji:'🚀',subs:['morning routines','productivity','mindset','discipline','reading habits'],tags:['motivation','selfimprovement','mindset','personaldevelopment','successmindset','dailymotivation','growthmindset','productivity','selfgrowth','motivationalquotes'],category:'Personal Blog or Coach',palette:['#1c1917','#f97316','#fafaf9']},
+  education:{label:'📚 Study & education',niche:'study tips',short:'study',emoji:'📚',subs:['exam preparation','study techniques','note making','time management','career guidance'],tags:['studytips','studygram','studymotivation','exampreparation','students','studentlife','learning','education','careerguidance','studywithme'],category:'Education',palette:['#1e3a8a','#facc15','#eff6ff']},
+  parenting:{label:'👶 Parenting',niche:'parenting',short:'mom',emoji:'👶',subs:['toddler activities','healthy kids food','parenting tips','mom life','screen-time balance'],tags:['parenting','momlife','parentingtips','indianmoms','toddleractivities','momblogger','kidsactivities','motherhood','parenthood','momsofinstagram'],category:'Personal Blog',palette:['#4c1d95','#fcd34d','#faf5ff']},
+  photography:{label:'📸 Photography',niche:'photography',short:'clicks',emoji:'📸',subs:['phone photography','editing tips','posing ideas','lighting tricks','camera settings'],tags:['photography','mobilephotography','photographytips','photoediting','lightroom','indianphotography','portraitphotography','phonephotography','photooftheday','creativephotography'],category:'Photographer',palette:['#18181b','#a3a3a3','#fafafa']},
+  comedy:{label:'😂 Comedy & relatable',niche:'comedy',short:'laughs',emoji:'😂',subs:['relatable moments','college life','office life','family situations','desi problems'],tags:['comedy','funny','relatable','memes','desimemes','comedyreels','funnyreels','indiancomedy','collegelife','officelife'],category:'Comedian or Entertainment Website',palette:['#1e1b4b','#facc15','#fef9c3']},
+  custom:{label:'✏️ Something else (type your own)'}
+};
+
+const GOALS = {
+  followers:{label:'grow followers'},
+  brands:{label:'get brand deals'},
+  sell:{label:'sell a product or service'},
+  community:{label:'build a community'}
+};
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+const title = s => s.replace(/\b[a-z]/g,c=>c.toUpperCase());
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]/g,'');
+let rand = Math.random;
+function seeded(seed){ let a=seed>>>0; return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}; }
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+const pick = a => a[Math.floor(rand()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function fill(t,c,extra={}){const all={...c,...extra};return t.replace(/\{(\w+)\}/g,(m,k)=>all[k]!==undefined?all[k]:m);}
+
+/* ---------- read inputs into a "context" ---------- */
+function getCtx(){
+  const key = $('#preset').value;
+  const p = PRESETS[key];
+  let niche, short, emoji, subs, tags, category, palette;
+  if(key==='custom'){
+    niche = ($('#customNiche').value.trim()||'my niche').toLowerCase();
+    const words = niche.split(/\s+/).filter(Boolean);
+    short = slug(words.reduce((a,b)=>b.length>a.length?b:a,'')).slice(0,10)||'creator';
+    emoji = '⭐';
+    subs = [`${niche} basics`,`${niche} tips`,`${niche} tools`,`daily ${niche} routines`,`${niche} for beginners`];
+    const c = slug(niche);
+    tags = [c, c+'tips', c+'india', c+'community', c+'reels', 'learn'+c, c+'lovers', c+'life', c+'ideas', c+'daily'];
+    category = 'Creator (pick the closest category)';
+    palette = ['#1f2937','#8b5cf6','#f5f3ff'];
+  } else {
+    ({niche, short, emoji, category, palette} = p); subs = p.subs.slice(); tags = p.tags.slice();
+  }
+  const userSubs = $('#subs').value.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
+  if(userSubs.length){ subs = [...userSubs, ...subs].slice(0, Math.max(5,userSubs.length)); }
+  subs = [...new Set(subs)];
+  userSubs.forEach(s=>{const t=slug(s); if(t.length>2 && t.length<25) tags.unshift(t);});
+  tags = [...new Set(tags)];
+  const aud = ($('#audience').value.trim()||'beginners');
+  const name = $('#name').value.trim();
+  return {
+    key, niche, Niche:title(niche), short, emoji, subs, tags, category, palette,
+    aud, Aud:cap(aud), name, nameSlug:slug(name).slice(0,12),
+    tone:$('#tone').value, goal:$('#goal').value, freq:+$('#freq').value,
+    start:$('#start').value || new Date().toISOString().slice(0,10)
+  };
+}
+
+/* ---------- 1. PAGE SETUP ---------- */
+function usernames(c){
+  const k=c.short, n=c.nameSlug, ns=slug(c.niche).slice(0,14);
+  let list = [
+    `daily.${k}`, `${ns}.simplified`, `the${ns}desk`, `${ns}withme`, `${k}.diaries`,
+    `real${k}talk`, `${ns}_made_easy`, `${k}101.in`, `${ns}.hub`, `everyday.${ns}`,
+    `${k}bytes`, `${ns}.notes`, `smart.${ns}`, `${ns}.guide`
+  ];
+  if(n){ list = [`${n}.${k}`, `${k}with${n}`, `the${n}${k}`, `${n}_${ns}`, `${n}.${ns}.official`, `${n}does${k}`, ...list]; }
+  list = list.map(u=>u.replace(/[^a-z0-9._]/g,'').replace(/\.{2,}/g,'.').replace(/^\.|\.$/g,'').slice(0,30));
+  return shuffle([...new Set(list)]).slice(0,10);
+}
+function nameFields(c){
+  const s0=title(c.subs[0]), base=c.name||'';
+  const l = [
+    `${c.Niche} Tips for ${c.Aud}`,
+    `${c.Niche} Made Simple`,
+    `${s0} | ${c.Niche}`,
+    `${c.Niche} Coach | ${title(c.subs[1]||c.subs[0])}`,
+    `Daily ${c.Niche} Ideas`
+  ];
+  const out = base? l.map(x=>`${base} | ${x}`) : l;
+  return shuffle(out).slice(0,5).map(x=>x.slice(0,64));
+}
+function bios(c){
+  const [s0,s1,s2]=[c.subs[0],c.subs[1]||c.subs[0],c.subs[2]||c.subs[0]];
+  const cta = {followers:'👇 Follow for daily tips', brands:'📩 Collabs: DM or email', sell:'👇 Shop / book below', community:'👇 Join our free group'}[c.goal];
+  const t = [
+    `${c.emoji} ${c.Niche} made simple for ${c.aud}\n📌 ${cap(s0)} • ${s1} • ${s2}\n🎬 New reels every week\n${cta}`,
+    `Helping ${c.aud} with ${s0} & ${s1} ${c.emoji}\n✅ Easy, practical, no fluff\n${cta}`,
+    `${c.name?c.name+' | ':''}${c.Niche} lover ${c.emoji}\nSharing what actually works for ${c.aud}\n💡 Tips • Ideas • Real results\n${cta}`,
+    `Day 1 of my ${c.niche} journey 🚀\nJoin me as I learn ${s0} in public\n${cta}`,
+    `Your daily dose of ${c.niche} ${c.emoji}\n🔹 ${cap(s0)}\n🔹 ${cap(s1)}\n🔹 ${cap(s2)}\n${cta}`,
+    `${cap(c.niche)} tips for ${c.aud} who are short on time ⏱️\nSave a post, try it today ✨\n${cta}`
+  ];
+  return shuffle(t).slice(0,4);
+}
+function highlights(c){
+  const h = ['Start Here 👋', ...c.subs.slice(0,3).map(s=>title(s).slice(0,15)), 'Results ⭐', 'Ask Me ❓', c.goal==='brands'?'Collabs 🤝':c.goal==='sell'?'Shop 🛍️':'Community 💬'];
+  return h;
+}
+function renderSetup(c){
+  const u = usernames(c), nf = nameFields(c), b = bios(c);
+  return `
+  <h2>Page setup</h2>
+  <p class="sub">Everything you need before your first post.</p>
+
+  <h3>1. Username ideas (@handle)</h3>
+  <p class="sub">Short, easy to spell, and connected to your niche. Check if it's free by opening instagram.com/<i>name</i>. Max 30 characters; only letters, numbers, dots and underscores.</p>
+  <ul class="list">${u.map(x=>item('@'+x)).join('')}</ul>
+
+  <h3>2. Name field (appears in search!)</h3>
+  <p class="sub">Instagram search reads the <b>Name</b> field, so put your main keyword here.</p>
+  <ul class="list">${nf.map(x=>item(x)).join('')}</ul>
+
+  <h3>3. Bio options (max 150 characters)</h3>
+  <ul class="list">${b.map(x=>item(x,true)).join('')}</ul>
+
+  <h3>4. Story highlight names</h3>
+  <div class="chips">${highlights(c).map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>
+  <p class="sub" style="margin-top:8px">Make matching highlight covers for free in Canva using your brand colours.</p>
+
+  <h3>5. Brand look</h3>
+  <div class="swatches">${c.palette.map(p=>`<div class="sw" style="background:${p}">${p}</div>`).join('')}</div>
+  <p class="sub" style="margin-top:8px">Use these 3 colours on every cover, thumbnail and highlight. Pick 1 bold font for titles and 1 clean font for text, and use them every time so people recognise your posts.</p>
+
+  <h3>6. Setup checklist</h3>
+  <ul class="check">
+    <li>☐ Switch to a <b>Professional account → Creator</b> (Settings → Account type and tools). This unlocks Insights.</li>
+    <li>☐ Choose category: <b>${esc(c.category)}</b>.</li>
+    <li>☐ Profile photo: a clear face close-up (or a simple logo) on a plain or brand-colour background.</li>
+    <li>☐ Add your link: a free bio-link page, a WhatsApp channel, or a free guide (PDF) to collect followers.</li>
+    <li>☐ Turn on two-factor authentication to protect your account.</li>
+    <li>☐ Post <b>6–9 posts before</b> you start promoting, so new visitors see a full grid.</li>
+    <li>☐ <b>Pin 3 posts</b>: (1) who you are, (2) your best tips post, (3) your most popular reel.</li>
+    ${c.goal==='brands'?'<li>☐ Add a business email in contact options so brands can reach you.</li>':''}
+  </ul>`;
+}
+
+/* ---------- 2. PILLARS & IDEAS ---------- */
+function pillars(c){
+  return [
+    {n:`${c.Niche} Tips & How-tos`, d:`Teach one useful thing per post. These get the most saves and shares.`, share:'40%'},
+    {n:`Myths, Mistakes & Truths`, d:`Bust common myths and point out mistakes ${c.aud} make. Great for comments.`, share:'20%'},
+    {n:`Relatable & Trending`, d:`Use trending audio/formats with a ${c.niche} twist. Brings new followers.`, share:'20%'},
+    {n:`Your Story & Behind the Scenes`, d:`Show your journey, progress and real life. Builds trust.`, share:'10%'},
+    {n:c.goal==='sell'?'Offers & Results':c.goal==='brands'?'Reviews & Recommendations':'Community & Q&A', d:c.goal==='sell'?'Show results, customer stories and what you offer.':c.goal==='brands'?'Honest reviews of products in your niche. This is your portfolio for brands.':'Answer follower questions and feature your community.', share:'10%'}
+  ];
+}
+const IDEA_T = {
+  Reel:[
+    ['3 {sub} mistakes every beginner makes',1],['Stop doing this if you want better {sub}',1],['{Sub} in 30 seconds (save this!)',0],
+    ['What I wish I knew before starting {niche}',3],['POV: you finally figured out {sub}',2],['The easiest {sub} hack nobody talks about',0],
+    ['Rating viral {sub} tips: honest review',4],['Do this every day for better {sub}',0],['{Niche} myth vs fact: {sub} edition',1],
+    ['Try this {sub} trick and thank me later',0],['Beginner vs pro: {sub}',2],['Things in {niche} that just make sense',2],
+    ['A day in my life as a {niche} creator',3],['I tried {sub} for 7 days. Here\'s what happened',3],['{Aud} need to hear this about {sub}',1],
+    ['Unpopular opinion about {sub}',1],['If you only remember one {sub} tip, make it this',0],['How I would start {niche} from zero today',0]
+  ],
+  Carousel:[
+    ['The complete beginner\'s guide to {sub} (save for later)',0],['7 {sub} tips that actually work',0],['{Niche} cheat sheet for {aud}',0],
+    ['Do\'s and don\'ts of {sub}',1],['5 free tools & resources for {sub}',4],['Step-by-step: start {sub} from zero',0],
+    ['{Sub}: expectation vs reality',2],['10 {niche} words explained simply',0],['My honest {sub} checklist',3],['Common {sub} questions, answered',4]
+  ],
+  Post:[
+    ['My story: why I started this {niche} page',3],['One {niche} lesson that changed my thinking',3],['Quote card: a simple truth about {sub}',2],['Thank you post + what\'s coming next',4]
+  ]
+};
+const STORY_T = [
+  'Poll: Which is harder for you, {s1} or {s2}?','Quiz: test your {niche} knowledge (1 question)','"Ask me anything" box about {niche}',
+  'Behind the scenes of making today\'s post','This or that: {s1} vs {s2}','Share your favourite {sub} tip (reply to this)',
+  'Reshare today\'s post with "New post 👀"','Emoji slider: how confident are you with {sub}?','Show your desk/setup/tools for {niche}',
+  'Share a follower\'s comment and reply to it','Countdown sticker for your next big post','Morning check-in: what are you working on today?'
+];
+function ideas(c){
+  const out=[]; const pl=pillars(c);
+  for(const fmt of ['Reel','Carousel','Post']){
+    for(const [t,pi] of IDEA_T[fmt]){
+      const subsHere = t.includes('{sub}')||t.includes('{Sub}') ? c.subs : [c.subs[0]];
+      for(const s of subsHere){
+        out.push({fmt, pillar:pl[pi].n, title:fill(t,c,{sub:s,Sub:cap(s)}), sub:s});
+      }
+    }
+  }
+  const seen=new Set();
+  return shuffle(out).filter(i=>!seen.has(i.title)&&seen.add(i.title));
+}
+function storyIdeas(c){
+  const [s1,s2]=shuffle(c.subs);
+  return shuffle(STORY_T).slice(0,8).map(t=>fill(t,c,{s1,s2:s2||s1,sub:pick(c.subs)}));
+}
+function renderPillars(c, bank){
+  const pl = pillars(c);
+  const show = [...bank.filter(i=>i.fmt==='Reel').slice(0,16), ...bank.filter(i=>i.fmt==='Carousel').slice(0,10), ...bank.filter(i=>i.fmt==='Post').slice(0,4)];
+  return `
+  <h2>Content pillars</h2>
+  <p class="sub">Your page talks about these 5 themes again and again. This keeps it focused, so Instagram knows who to show it to.</p>
+  <div class="list">${pl.map(p=>`<div class="pillar"><b>${esc(p.n)} <span class="count">· about ${p.share} of posts</span></b>${esc(p.d)}</div>`).join('')}</div>
+
+  <h3>Idea bank: ${show.length} post ideas</h3>
+  <p class="sub">Click 🔄 at the top for a fresh set.</p>
+  <ul class="list">${show.map(i=>`<li class="item"><div class="txt"><span class="badge b-${i.fmt}">${i.fmt}</span>${esc(i.title)}<div class="count">${esc(i.pillar)}</div></div>${copyBtn(i.title)}</li>`).join('')}</ul>
+
+  <h3>Story ideas (post 2–5 stories daily)</h3>
+  <ul class="list">${storyIdeas(c).map(s=>`<li class="item"><div class="txt"><span class="badge b-Story">Story</span>${esc(s)}</div>${copyBtn(s)}</li>`).join('')}</ul>
+
+  <h3>How to make a Reel that performs</h3>
+  <ul class="check">
+    <li><b>0–2 sec:</b> hook. Put the title as big text on screen and say it out loud.</li>
+    <li><b>2–20 sec:</b> deliver the value fast. One idea per reel. Cut every pause.</li>
+    <li><b>End:</b> one clear call to action (save, share, follow or comment).</li>
+    <li>Add captions/subtitles. Many people watch without sound.</li>
+    <li>Keep the first reels 7–30 seconds. Short reels are easier to watch till the end.</li>
+  </ul>`;
+}
+
+/* ---------- 4. CAPTIONS & HASHTAGS ---------- */
+const OPEN = {
+  friendly:['Okay, let\'s talk about {topic} 👇','Real talk: {topic} 💬','Quick one for you today 😊','You asked, so here it is 👇'],
+  professional:['Here\'s what you need to know about {topic}.','A simple framework for {topic}:','Most people get {topic} wrong. Here\'s why.','Key takeaways on {topic}:'],
+  funny:['Me pretending I had {sub} figured out from day one 😅','Nobody: … Me at 2 AM thinking about {sub} 🤡','Plot twist: getting good at {sub} is easier than you think 😂','Me trying to explain {sub} to my family 😂'],
+  inspiring:['Every expert in {niche} was once a beginner ✨','Small steps in {sub} add up to big results 🌱','You don\'t need to be perfect to start. You need to start 🚀','This is your sign to take {sub} seriously ✨']
+};
+const BODY = [
+  'Most {aud} struggle with {sub} because nobody explains the basics simply. In this {fmt} I break it down into steps you can try today.',
+  'I learned this the hard way so you don\'t have to. Start small, stay consistent, and you\'ll see the difference in a few weeks.',
+  'Save this for later. You\'ll thank yourself when you need it.',
+  'Try just ONE of these this week and tell me how it went.',
+  'This is the exact thing I wish someone had told me when I started with {niche}.',
+  'Simple, practical and beginner-friendly, just how {niche} should be.'
+];
+const CTA = {
+  followers:['Follow @{user} for more {niche} tips 🔔','📌 Save this & follow @{user} for daily {niche} ideas'],
+  brands:['Share this with a friend who needs it 📤','💬 Which tip will you try first? Comment below!'],
+  sell:['Want my full guide? Comment "{KEY}" and I\'ll send it 📩','👉 Link in bio for more help with {sub}'],
+  community:['💬 Tell me your experience in the comments, I reply to everyone!','Tag a friend who\'s on this {niche} journey with you 🤝']
+};
+function hashtagSets(c){
+  const t = c.tags; const broad=t.slice(0,4), rest=t.slice(4);
+  const sets=[];
+  for(let i=0;i<5;i++){
+    const s=shuffle([...new Set([pick(broad), ...shuffle(rest).slice(0,3), pick(['reelsindia','creatorsofinstagram','reelitfeelit','instagramreels','explorepage'])])]).slice(0,5);
+    sets.push(s.map(x=>'#'+x).join(' '));
+  }
+  return [...new Set(sets)];
+}
+function caption(c, idea, user, tags){
+  const sub = idea.sub||pick(c.subs);
+  const ex={topic:idea.title.replace(/\s*\(.*?\)\s*$/,''), sub, Sub:cap(sub), fmt:idea.fmt.toLowerCase(), user, KEY:(c.short||'GUIDE').toUpperCase()};
+  const lines = [
+    fill(pick(OPEN[c.tone]),c,ex),
+    '',
+    idea.title,
+    '',
+    fill(pick(BODY),c,ex),
+    '',
+    fill(pick(CTA[c.goal]),c,ex),
+    '',
+    tags
+  ];
+  return lines.join('\n');
+}
+function renderCaptions(c, bank, user, sets){
+  const samples = shuffle(bank).slice(0,5);
+  return `
+  <h2>Captions</h2>
+  <p class="sub">Ready-to-use captions in a <b>${esc(c.tone)}</b> tone. Edit a few words to make them sound like you.</p>
+  <ul class="list">${samples.map(i=>item(caption(c,i,user,pick(sets)),false)).join('')}</ul>
+
+  <h3>Write a caption for your own topic</h3>
+  <div class="grid" style="grid-template-columns:1fr auto;align-items:end">
+    <div><label for="myTopic">Your post topic</label><input id="myTopic" placeholder="e.g. 5 healthy breakfast ideas"></div>
+    <button class="btn small" id="myCapBtn">Write caption</button>
+  </div>
+  <div id="myCapOut" style="margin-top:10px"></div>
+
+  <h3>Hashtag sets (use one set per post)</h3>
+  <p class="sub">Use 3–5 relevant hashtags per post and rotate sets. A few well-matched hashtags work better than 30 random ones.</p>
+  <ul class="list">${sets.map(s=>item(s)).join('')}</ul>
+
+  <h3>Caption formula</h3>
+  <ul class="check">
+    <li><b>Line 1, the hook:</b> only the first line shows before "more", so make it interesting.</li>
+    <li><b>Middle, the value:</b> 2–4 short lines. Use line breaks and a few emojis.</li>
+    <li><b>End, the call to action:</b> ask for <i>one</i> thing (save, share, comment or follow).</li>
+    <li><b>Keywords:</b> use words people search, like "${esc(c.subs[0])}" and "${esc(c.niche)}". Instagram search reads captions too.</li>
+  </ul>`;
+}
+
+/* ---------- 3. 30-DAY PLAN ---------- */
+const DAYS = {3:[1,3,5],4:[1,3,5,0],5:[1,2,4,5,0],7:[0,1,2,3,4,5,6]};
+const FMT_CYCLE = ['Reel','Carousel','Reel','Reel','Carousel','Reel','Post'];
+const WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+let PLAN = [];
+function buildPlan(c, bank, user, sets){
+  const pool = {Reel:bank.filter(i=>i.fmt==='Reel'), Carousel:bank.filter(i=>i.fmt==='Carousel'), Post:bank.filter(i=>i.fmt==='Post')};
+  const used = {Reel:0,Carousel:0,Post:0};
+  const [y,m,d] = c.start.split('-').map(Number);
+  const plan=[]; let k=0;
+  for(let i=0;i<30;i++){
+    const dt = new Date(y,m-1,d+i);
+    if(!DAYS[c.freq].includes(dt.getDay()) && i!==0) continue;
+    let idea;
+    if(plan.length===0){
+      idea = {fmt:'Reel', pillar:'Your Story & Behind the Scenes', title:`Hi, I'm ${c.name||'new here'}! This page is all about ${c.niche} for ${c.aud} 👋`, sub:c.subs[0]};
+    } else {
+      const f = FMT_CYCLE[k++ % FMT_CYCLE.length];
+      const arr = pool[f].length?pool[f]:pool.Reel;
+      idea = arr[used[f]++ % arr.length];
+    }
+    const weekend = dt.getDay()===0||dt.getDay()===6;
+    plan.push({
+      date: dt.toLocaleDateString('en-GB',{day:'2-digit',month:'short'}),
+      iso: `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`,
+      day: WD[dt.getDay()], fmt: idea.fmt, pillar: idea.pillar, title: idea.title,
+      time: weekend ? '11 AM – 1 PM' : pick(['7 – 9 PM','7 – 9 PM','12 – 2 PM']),
+      tags: sets[plan.length % sets.length],
+      caption: null, idea
+    });
+  }
+  plan.forEach(p=>p.caption = caption(c,p.idea,user,p.tags));
+  return plan;
+}
+function renderPlan(c, plan){
+  return `
+  <h2>Your 30-day posting plan</h2>
+  <p class="sub">${plan.length} posts · ${c.freq} per week · plus 2–5 stories every day. Click "caption" to see the ready caption. Download it to Excel/Google Sheets with the button at the top.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Date</th><th>Format</th><th>Post</th><th>Time (IST)</th></tr></thead>
+    <tbody>${plan.map(p=>`<tr>
+      <td><b>${esc(p.date)}</b><div class="count">${p.day}</div></td>
+      <td><span class="badge b-${p.fmt}">${p.fmt}</span></td>
+      <td>${esc(p.title)}<div class="count">${esc(p.pillar)}</div>
+        <details><summary>caption</summary><pre>${esc(p.caption)}</pre>${copyBtn(p.caption)}</details></td>
+      <td style="white-space:nowrap">${p.time}</td>
+    </tr>`).join('')}</tbody>
+  </table></div>
+  <div class="note">⏰ Times are good starting points for Indian audiences. After 2 weeks, open <b>Insights → Total followers → Most active times</b> and move your posts to when <i>your</i> followers are online.</div>
+  <h3>Weekly routine</h3>
+  <ul class="check">
+    <li><b>Sunday (1–2 hrs):</b> batch-create: write next week's scripts, record 2–3 reels, design carousels in Canva.</li>
+    <li><b>Every day (20–30 min):</b> post stories, reply to every comment and DM, engage with 10–15 accounts in your niche.</li>
+    <li><b>Friday:</b> check Insights and note which post got the most <i>shares and saves</i>. Make more like that.</li>
+  </ul>`;
+}
+
+/* ---------- 5. STRATEGY ---------- */
+function renderStrategy(c){
+  const g = c.goal;
+  const goalPhase = {
+    followers:['Post 1–2 "share-worthy" reels per week (relatable or super useful) to get discovered by new people.','Join 2–3 trending audios per week with a niche twist.'],
+    brands:['Make 2 honest product review posts per month, even of things you already own. This becomes your portfolio.','Create a simple 1-page media kit (Canva): niche, audience, reach, engagement rate, past work.','Pitch 5 small/local brands per week by DM or email once you have ~1,000 engaged followers. Small creators often start with free products (barter), then paid deals.'],
+    sell:['Create a free "lead magnet" (checklist or mini-guide PDF) and offer it with "Comment {KEY}".','Share 1 result, testimonial or behind-the-scenes post about your offer every week.','Put a clear offer link in your bio and pin a post explaining what you sell.'],
+    community:['Start an Instagram broadcast channel or WhatsApp group for your most active followers.','Run a weekly "Ask me anything" story and turn the best questions into posts.','Feature followers\' wins and comments in your stories.']
+  }[g].map(x=>fill(x,c,{KEY:(c.short||'GUIDE').toUpperCase()}));
+  return `
+  <h2>90-day growth strategy</h2>
+  <p class="sub">Your goal: <b>${esc(GOALS[g].label)}</b>. Follow these phases in order. Consistency beats perfection.</p>
+
+  <div class="phase"><h4>📍 Week 1: Foundation</h4><ul>
+    <li>Finish the setup checklist in tab 1 (username, name field, bio, photo, highlights).</li>
+    <li>Publish your first 6–9 posts (follow the 30-day plan) before sharing your page anywhere.</li>
+    <li>Follow and study 10 successful accounts in ${esc(c.niche)}. Note their hooks, video length and posting times. Learn from them, but don't copy them.</li>
+    <li>Share your page with friends and family and on your WhatsApp status to get your first 50–100 followers.</li>
+  </ul></div>
+
+  <div class="phase"><h4>📍 Weeks 2–4: Consistency &amp; discovery</h4><ul>
+    <li>Post ${c.freq}× per week, exactly as planned. Reels are your main growth tool.</li>
+    <li>Reply to every comment in the first hour after posting. Early engagement helps reach.</li>
+    <li>Spend 15 minutes a day leaving <i>real</i> comments (not "nice pic") on posts in your niche.</li>
+    <li>Use keywords in your captions and on-screen text so people find you in search.</li>
+    <li>Post the same reels to YouTube Shorts and Facebook for extra reach at no extra effort.</li>
+  </ul></div>
+
+  <div class="phase"><h4>📍 Month 2: Growth</h4><ul>
+    <li>Look at your top 3 posts (by shares and saves) and make 3 new versions of each.</li>
+    <li>Do 2 collaborations: use the <b>Collab</b> post feature with a creator of a similar size in your niche.</li>
+    ${goalPhase.slice(0,1).map(x=>`<li>${esc(x)}</li>`).join('')}
+    <li>Try one series (e.g. "Day 1 of 30: ${esc(c.subs[0])}"). Series bring people back.</li>
+  </ul></div>
+
+  <div class="phase"><h4>📍 Month 3: Community &amp; earning</h4><ul>
+    ${goalPhase.slice(1).map(x=>`<li>${esc(x)}</li>`).join('')}
+    <li>Use what's working: keep your best formats, drop the ones that never perform.</li>
+    <li>Write down your next 90-day goal based on your real numbers.</li>
+  </ul></div>
+
+  <h3>Ways to earn as you grow</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Stage</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td><b>0 – 1K followers</b></td><td>Build your portfolio. Join affiliate programs (e.g. Amazon Associates, Flipkart, EarnKaro) and share links to products you really use.</td></tr>
+      <tr><td><b>1K – 10K</b></td><td>Barter and small paid collabs with local/D2C brands. Sell a small digital product (guide, template, preset) or a service.</td></tr>
+      <tr><td><b>10K+</b></td><td>Regular paid brand deals, bigger digital products, and Instagram's own creator earning tools if your account is eligible.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Numbers to check every week (Insights)</h3>
+  <ul class="check">
+    <li><b>Shares &amp; saves:</b> the best sign people value your content.</li>
+    <li><b>Reach from non-followers:</b> shows if you're being discovered.</li>
+    <li><b>Profile visits → follows:</b> if visits are high but follows are low, improve your bio and pinned posts.</li>
+    <li><b>Engagement rate</b> = (likes + comments + shares + saves) ÷ reach × 100. Brands ask for this.</li>
+  </ul>
+
+  <div class="note">⚠️ Never buy followers or use "follow for follow" apps. Fake followers kill your reach and brands can spot them.</div>`;
+}
+
+/* ---------- UI helpers ---------- */
+function copyBtn(text){ return `<button class="copy" data-text="${esc(text)}">Copy</button>`; }
+function item(text, showCount){
+  const len=[...text].length;
+  const cnt = showCount ? `<div class="count ${len>150?'bad':''}">${len}/150 characters${len>150?' (too long, shorten a little)':''}</div>` : '';
+  return `<li class="item"><div class="txt">${esc(text)}${cnt}</div>${copyBtn(text)}</li>`;
+}
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); return true; }
+  catch(e){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); let ok=false; try{ok=document.execCommand('copy');}catch(_){} ta.remove(); return ok; }
+}
+document.addEventListener('click', async e=>{
+  const b=e.target.closest('.copy'); if(!b) return;
+  if(await copyText(b.dataset.text)){ b.textContent='Copied ✓'; b.classList.add('done'); setTimeout(()=>{b.textContent='Copy';b.classList.remove('done');},1500); }
+});
+
+/* ---------- main ---------- */
+let shuffleCount = 0, LAST = null;
+function generate(){
+  const c = getCtx();
+  if(c.key==='custom' && !$('#customNiche').value.trim()){ $('#customNiche').focus(); alert('Please type your niche first.'); return; }
+  rand = seeded(hash(JSON.stringify(c)) + shuffleCount*7919);
+  const user = usernames(c)[0];
+  const bank = ideas(c);
+  const sets = hashtagSets(c);
+  PLAN = buildPlan(c, bank, user, sets);
+  $('#p-setup').innerHTML = renderSetup(c);
+  $('#p-pillars').innerHTML = renderPillars(c, bank);
+  $('#p-plan').innerHTML = renderPlan(c, PLAN);
+  $('#p-captions').innerHTML = renderCaptions(c, bank, user, sets);
+  $('#p-strategy').innerHTML = renderStrategy(c);
+  LAST = {c, user, sets};
+  $('#results').classList.remove('hidden');
+  saveInputs();
+}
+function myCaption(){
+  if(!LAST) return;
+  const t = $('#myTopic').value.trim(); if(!t){ $('#myTopic').focus(); return; }
+  const {c,user,sets} = LAST;
+  const outs = [0,1,2].map(()=>caption(c,{title:t,fmt:'Reel',sub:pick(c.subs)},user,pick(sets)));
+  $('#myCapOut').innerHTML = `<ul class="list">${outs.map(o=>item(o)).join('')}</ul>`;
+}
+function downloadCSV(){
+  if(!PLAN.length) return;
+  const q = v => '"'+String(v).replace(/"/g,'""')+'"';
+  const rows = [['Date','Day','Format','Content pillar','Post title / hook','Caption','Hashtags','Suggested time (IST)','Status']];
+  PLAN.forEach(p=>rows.push([p.iso,p.day,p.fmt,p.pillar,p.title,p.caption,p.tags,p.time,'To do']));
+  const csv = '\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download = '30-day-instagram-plan.csv'; document.body.appendChild(a); a.click(); a.remove();
+}
+const FIELDS=['preset','customNiche','subs','audience','name','tone','goal','freq'];
+function saveInputs(){ try{ const o={}; FIELDS.forEach(f=>o[f]=$('#'+f).value); localStorage.setItem('clp-inputs',JSON.stringify(o)); }catch(e){} }
+function loadInputs(){ try{ const o=JSON.parse(localStorage.getItem('clp-inputs')||'{}'); FIELDS.forEach(f=>{ if(o[f]!==undefined) $('#'+f).value=o[f]; }); }catch(e){} }
+
+/* ---------- init ---------- */
+$('#preset').innerHTML = Object.entries(PRESETS).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join('');
+$('#start').value = new Date().toISOString().slice(0,10);
+loadInputs();
+const toggleCustom = ()=> $('#customWrap').classList.toggle('hidden', $('#preset').value!=='custom');
+toggleCustom();
+$('#preset').addEventListener('change', toggleCustom);
+$('#go').addEventListener('click', ()=>{ shuffleCount=0; generate(); $('#results').scrollIntoView({behavior:'smooth'}); });
+$('#again').addEventListener('click', ()=>{ shuffleCount++; generate(); });
+$('#csv').addEventListener('click', downloadCSV);
+$('#print').addEventListener('click', ()=>window.print());
+$('#results').addEventListener('click', e=>{ if(e.target.id==='myCapBtn') myCaption(); });
+$('#tabs').addEventListener('click', e=>{
+  const t=e.target.closest('.tab'); if(!t) return;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='p-'+t.dataset.tab));
+});
+</script>
+</body>
+</html>
